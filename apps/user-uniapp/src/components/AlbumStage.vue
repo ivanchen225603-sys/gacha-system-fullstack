@@ -5,7 +5,7 @@
     :style="{ height: viewportHeight + 'px' }"
   >
     <slot />
-    <view class="album__body">
+    <view class="album__body" :inert="indexOpen || undefined">
       <view class="album__header">
         <view>
           <text class="album__title">角色图鉴</text>
@@ -21,6 +21,8 @@
           <button
             class="album__control album__control--index"
             role="button"
+            aria-haspopup="dialog"
+            :aria-expanded="indexOpen"
             @click="indexOpen = true"
           >
             全部角色
@@ -101,58 +103,18 @@
         </view>
       </view>
     </view>
-    <aichar-modal v-model:visible="indexOpen" position="bottom">
-      <view class="album__directory" role="dialog" aria-modal="true" aria-label="全部角色">
-        <view class="album__directory-head">
-          <text class="album__directory-title"
-            >全部角色 <text>{{ cards.length }}</text></text
-          >
-          <button class="album__control" aria-label="关闭角色索引" @click="indexOpen = false">
-            关闭
-          </button>
-        </view>
-        <input
-          v-model="search"
-          class="album__search"
-          placeholder="搜索角色、星座或系列"
-          aria-label="搜索角色、星座或系列"
-          confirm-type="search"
-        />
-        <scroll-view class="album__directory-scroll" scroll-y>
-          <text v-if="!directoryGroups.length" class="album__directory-empty"
-            >没有找到匹配的角色</text
-          >
-          <view
-            v-for="section in directoryGroups"
-            :key="section.name"
-            class="album__directory-group"
-          >
-            <text class="album__directory-series">{{ section.name }}</text>
-            <view class="album__directory-grid">
-              <button
-                v-for="entry in section.cards"
-                :key="entry.id"
-                class="album__directory-card"
-                role="button"
-                :class="{ chosen: entry.id === selected.id, lit: !!inventory?.[entry.id] }"
-                :aria-label="entry.name + ' ' + stateText(entry.id)"
-                @click="locate(entry.id)"
-              >
-                <image
-                  :src="mediaUrl(entry.thumbUrl || entry.imageUrl)"
-                  mode="aspectFill"
-                  lazy-load
-                />
-                <text v-if="stateText(entry.id)" class="album__state">{{
-                  stateText(entry.id)
-                }}</text>
-                <text class="album__directory-name">{{ entry.name }}</text>
-              </button>
-            </view>
-          </view>
-        </scroll-view>
-      </view>
-    </aichar-modal>
+    <AlbumDirectory
+      v-model:visible="indexOpen"
+      :groups="visibleGroups"
+      :inventory="inventory"
+      :selected-id="selected.id"
+      :collected="collected"
+      :total="cards.length"
+      :layout="layout"
+      :viewport-height="viewportHeight"
+      :custom-tab-bar="customTabBar"
+      @select="locate"
+    />
   </view>
 </template>
 <script setup lang="ts">
@@ -161,6 +123,7 @@ import { requireCard } from '@aichar/game-config'
 import { getPlatform, mediaUrl } from '@aichar/platform'
 import { atlasGroups, poolCardPath } from '@/components/archiveLayers'
 import { useTheme } from '@/composables/useTheme'
+import AlbumDirectory from './AlbumDirectory.vue'
 const props = defineProps<{
   inventory?: Record<string, { count: number }>
   failure?: boolean
@@ -224,7 +187,6 @@ watch(
   },
 )
 const indexOpen = ref(false)
-const search = ref('')
 const selectedIndex = computed(() =>
   Math.max(
     0,
@@ -251,20 +213,6 @@ const positionStyle = computed(() => ({
   width: 100 / cards.value.length + '%',
 }))
 const visibleGroups = computed(() => (trial.value === null ? groups : groups.slice(0, 1)))
-const directoryGroups = computed(() => {
-  const term = search.value.trim().toLowerCase()
-  if (!term) return visibleGroups.value
-  return visibleGroups.value
-    .map((section) => ({
-      ...section,
-      cards: section.cards.filter((entry) =>
-        [entry.name, entry.title, entry.series, section.short].some((value) =>
-          value.toLowerCase().includes(term),
-        ),
-      ),
-    }))
-    .filter((section) => section.cards.length)
-})
 const owned = computed(() => inventory.value?.[selected.value.id])
 const collected = computed(() => cards.value.filter((card) => inventory.value?.[card.id]).length)
 const collectedPercent = computed(() => (collected.value / cards.value.length) * 100)
@@ -295,7 +243,7 @@ function onSlideChange(event: { detail: { current: number; source?: string } }) 
 function locate(id: string) {
   focus.value = id
   indexOpen.value = false
-  search.value = ''
+  if (inventory.value?.[id]) openDetail(id)
 }
 function tryArcher() {
   uni.redirectTo({
@@ -306,9 +254,10 @@ function resetTrial() {
   uni.redirectTo({ url: '/pages/pool/atlas?trial=0&focus=c5_01' })
 }
 function inspect() {
-  platform.router.to(
-    poolCardPath(selected.value.id) + (trial.value === null ? '' : '&trial=preview'),
-  )
+  openDetail(selected.value.id)
+}
+function openDetail(id: string) {
+  platform.router.to(poolCardPath(id) + (trial.value === null ? '' : '&trial=preview'))
 }
 </script>
 <style scoped>
@@ -472,8 +421,7 @@ function inspect() {
   justify-content: flex-end;
   gap: 6px;
 }
-.album__portrait,
-.album__directory-card {
+.album__portrait {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -503,16 +451,14 @@ function inspect() {
   border: 2px solid var(--atlas-gold);
   box-shadow: 0 0 20px #e7bd5f51;
 }
-.album__art,
-.album__directory-card image {
+.album__art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   filter: grayscale(1) brightness(0.53);
 }
-.lit .album__art,
-.album__directory-card.lit image {
+.lit .album__art {
   filter: none;
 }
 .album__label {
@@ -621,76 +567,5 @@ function inspect() {
   border-color: var(--atlas-gold);
   color: #251902;
   background: linear-gradient(#fbe7b4, #d3a54c);
-}
-.album__directory {
-  width: 100%;
-}
-.album__directory-head {
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-.album__directory-title {
-  font-size: 21px;
-  font-weight: 700;
-}
-.album__directory-title text {
-  margin-left: 6px;
-  font-size: 13px;
-  color: var(--text-2);
-}
-.album__search {
-  height: 44px;
-  box-sizing: border-box;
-  padding: 0 12px;
-  background: var(--bg-2);
-  border: 1px solid var(--line-2);
-  border-radius: 10px;
-  color: var(--text-1);
-  font-size: 15px;
-}
-.album__directory-scroll {
-  height: min(52vh, 470px);
-  margin-top: 8px;
-}
-.album__directory-group {
-  padding: 8px 2px 12px;
-}
-.album__directory-series,
-.album__directory-empty {
-  display: block;
-  margin: 4px 0 8px;
-  font-size: 13px;
-  color: var(--text-2);
-}
-.album__directory-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.album__directory-card {
-  aspect-ratio: 4/5;
-  border: 1px solid #45485c;
-}
-.album__directory-card.lit {
-  border-color: var(--atlas-gold);
-}
-.album__directory-card.chosen {
-  outline: 2px solid var(--text-2);
-  outline-offset: -2px;
-}
-.album__directory-card .album__state {
-  top: 4px;
-  right: 4px;
-  padding: 2px 4px;
-}
-.album__directory-name {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 11px 3px 5px;
-  background: linear-gradient(transparent, #080c18ed 55%);
-  color: #fff;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.25;
 }
 </style>

@@ -83,15 +83,30 @@ export default {
 <script module="film" lang="renderjs">
 import { webviewFilm } from './summonPlayer.js'
 export default {
-  methods:{
-    start(shot,old,owner){
-      if(!shot?.scene)return
+  methods: {
+    start(shot, _old, owner, view) {
+      if (!shot?.scene) return
       this.stopFilm?.()
-      this.stopFilm=webviewFilm(this.$el,shot.scene,shot.lion,
-        cue=>owner.callMethod('onCue',cue),()=>owner.callMethod('onComplete'))
-    }
+      const element = view?.$el
+      const complete = () => owner.callMethod('onComplete')
+      // The renderjs instance has a comment root. Use the view bound to :change:shot.
+      if (element?.nodeType !== Node.ELEMENT_NODE) {
+        complete()
+        return
+      }
+      try {
+        this.stopFilm = webviewFilm(
+          element,
+          shot.scene,
+          shot.lion,
+          (cue) => owner.callMethod('onCue', cue),
+          complete,
+        )
+      } catch {
+        complete()
+      }
+    },
   },
-  beforeUnmount(){this.stopFilm?.()}
 }
 </script>
 <!-- #endif -->

@@ -105,6 +105,7 @@ import { getPlatform, mediaUrl } from '@aichar/platform'
 import type { DrawnCard } from '@aichar/shared/schema'
 import { armorLayerOrder, armorLayers as layers, hasArmorLayers } from '../archiveLayers'
 import SummonFilm from './SummonFilm.vue'
+import { maxFilmTime } from './summonPlayer.js'
 import { cardBox, type CardBox } from '@/composables/useCardFlight'
 import { readRoutePath } from '@/composables/useRouteQuery'
 import { needsSoundGesture, playDrawSound, prepareDrawSound, stopDrawSound } from './gachaAudio'
@@ -141,6 +142,7 @@ const insets = computed(() => ({
   '--stage-right': layout.value.capsulePadRight + 'px',
 }))
 let timer: ReturnType<typeof setTimeout>
+let filmTimer: ReturnType<typeof setTimeout>
 let finished = false
 let landed = false
 const tiltX = ref(0),
@@ -218,6 +220,7 @@ function reveal() {
   filmedCard.value = !!scene.value
   caption.value = !scene.value
   if (scene.value) {
+    filmTimer = setTimeout(finishShot, maxFilmTime(scene.value))
     return
   }
   revealSound()
@@ -259,6 +262,8 @@ function onCue(value: string) {
 }
 function finishShot() {
   if (!scene.value || finished) return
+  clearTimeout(filmTimer)
+  if (!filmReady.value) filmedCard.value = false
   if (!landed) revealSound()
   inColor.value = true
   scene.value = ''
@@ -296,6 +301,7 @@ function leave() {
   finished = true
   stopDrawSound()
   clearTimeout(timer)
+  clearTimeout(filmTimer)
   emit('done')
 }
 function keydown(e: KeyboardEvent) {
@@ -326,6 +332,7 @@ onBeforeUnmount(() => {
   stopDrawSound()
   finished = true
   clearTimeout(timer)
+  clearTimeout(filmTimer)
   stopLayout()
   if (typeof window !== 'undefined') window.removeEventListener('keydown', keydown)
   if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility)

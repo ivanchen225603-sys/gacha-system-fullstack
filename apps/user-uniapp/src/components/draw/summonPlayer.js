@@ -1,6 +1,20 @@
 import { revealTiming, paintFrame } from './summonFrames.js'
 
 const textures = { sky: 'summon/sky.jpg', relic: 'summon/relic.png', cloth: 'summon/cloth.png', shell: 'summon/shell.png' }
+const loadTimeout = 7000
+const playbackGrace = 1200
+
+function impactAt(scene) {
+  return scene === 'gold' ? revealTiming.goldHit : revealTiming.openingHit
+}
+
+function durationOf(scene) {
+  return impactAt(scene) + (scene === 'open' ? 1.36 : revealTiming.settle)
+}
+
+export function maxFilmTime(scene) {
+  return loadTimeout + Math.ceil(durationOf(scene) * 1000) + playbackGrace + 500
+}
 
 // Images must be created by the same canvas on WeChat. The webview uses Image.
 export function playFilm(host, scene, lion, cue, complete) {
@@ -8,8 +22,8 @@ export function playFilm(host, scene, lion, cue, complete) {
   let painted = false
   const images = {}
   const gold = scene !== 'open'
-  const hit = scene === 'gold' ? revealTiming.goldHit : revealTiming.openingHit
-  const duration = hit + (gold ? revealTiming.settle : 1.36)
+  const hit = impactAt(scene)
+  const duration = durationOf(scene)
   let request,
     deadline,
     started,
@@ -29,6 +43,18 @@ export function playFilm(host, scene, lion, cue, complete) {
   }
   function frame() {
     if (!active) return
+    request = undefined
+    if (host.detached?.()) {
+      stop()
+      return
+    }
+    try {
+      drawFrame()
+    } catch {
+      finish()
+    }
+  }
+  function drawFrame() {
     const now = Date.now()
     if (started === undefined) started = now
     const ms = now - started
@@ -73,7 +99,7 @@ export function playFilm(host, scene, lion, cue, complete) {
     if (time >= duration) finish()
     else request = host.request(frame)
   }
-  deadline = setTimeout(finish, 7000)
+  deadline = setTimeout(finish, loadTimeout)
   Promise.all(
     Object.entries(scene === 'gold' ? { sky: textures.sky } : { ...textures, hall: 'observatory/gallery.webp' }).map(
       ([key, file]) =>
@@ -91,6 +117,7 @@ export function playFilm(host, scene, lion, cue, complete) {
     .then(() => {
       if (!active) return
       clearTimeout(deadline)
+      deadline = setTimeout(finish, Math.ceil(duration * 1000) + playbackGrace)
       request = host.request(frame)
     })
     .catch(finish)
@@ -108,6 +135,7 @@ export function webviewFilm(element, scene, lion, cue, complete) {
       dpr: window.devicePixelRatio,
       request: (callback) => window.requestAnimationFrame(callback),
       cancel: (id) => window.cancelAnimationFrame(id),
+      detached: () => !canvas.isConnected,
       image: () => new Image(),
       asset: (file) => new URL('static/' + file, document.baseURI).href,
     },

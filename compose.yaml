@@ -1,0 +1,31 @@
+# 本机求职演示专用；不要用于公网部署。所有端口只发布到回环地址。
+name: gacha-portfolio-demo
+services:
+  postgres:
+    image: postgres:17.6
+    environment:
+      POSTGRES_USER: gacha_demo
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: gacha_demo
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - demo_pg:/var/lib/postgresql/data
+      - ./tools/demo-init.sql:/docker-entrypoint-initdb.d/01-demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gacha_demo -d gacha_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4.5-alpine
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    ports:
+      - "127.0.0.1:56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  demo_pg:

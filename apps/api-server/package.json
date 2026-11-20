@@ -1,0 +1,41 @@
+{
+  "name": "@aichar/api-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "抽卡系统服务端（NestJS 11 + TypeScript）——实现 35 条用户端接口 + 后台接口",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node --import tsx src/main.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:migrate": "node --import tsx scripts/db.ts migrate",
+    "db:reset-demo": "node --import tsx scripts/db.ts reset-demo",
+    "check:multiprocess": "node --import tsx scripts/multi-process-check.ts",
+    "check:reconcile": "node --import tsx scripts/reconcile.ts"
+  },
+  "dependencies": {
+    "@aichar/game-config": "workspace:*",
+    "@aichar/shared": "workspace:*",
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/platform-express": "^11.0.1",
+    "ioredis": "^5.11.1",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.1",
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^6.0.2",
+    "kafkajs": "^2.2.4",
+    "mysql2": "^3.24.6",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.0",
+    "vitest": "^2.1.9"
+  }
+}

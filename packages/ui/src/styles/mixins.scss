@@ -1,0 +1,51 @@
+// 三端共用的小工具 mixin（只吃 CSS 变量，不出现任何字面色值）
+@use 'sass:math';
+
+/// 1px 细线（高亮屏下不虚）
+@mixin hairline($side: bottom, $color: var(--line)) {
+  border-#{$side}: var(--border-hairline) solid $color;
+}
+
+/// 单行省略
+@mixin ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/// 多行省略
+@mixin ellipsis-lines($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/// 底部安全区（页面禁止手写 env()，统一走这里）
+///
+/// 真源是 `env(safe-area-inset-bottom)`：iOS 小程序 / App webview 只有它可靠。
+/// `--layout-safe-bottom` 保留为运行时补正位（由 SafeArea 组件写回），默认 0px，
+/// 因此两者相加不会重复留白；反过来若只读变量，App 上会恒为 0（Home Indicator 压住内容）。
+@mixin safe-bottom($extra: 0px) {
+  padding-bottom: calc(#{$extra} + env(safe-area-inset-bottom, 0px));
+}
+
+/// 数字等宽，避免概率/余额更新时抖动
+@mixin tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/// 卡片外壳
+@mixin card-surface {
+  background: var(--bg-card);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/// 焦点环（键盘可达，01 §1.7）
+@mixin focus-ring {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

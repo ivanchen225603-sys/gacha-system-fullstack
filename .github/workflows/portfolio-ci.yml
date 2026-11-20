@@ -1,0 +1,128 @@
+name: Portfolio CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, cloud/admin-config-closure-20261114]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_USER: gacha_demo
+          POSTGRES_PASSWORD: local-demo-only
+          POSTGRES_DB: gacha_demo
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U gacha_demo -d gacha_demo"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4.5-alpine
+        ports:
+          - 56379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      CI: '1'
+      AICHAR_SKIP_DOTENV: '1'
+      TEST_DATABASE_URL: postgres://gacha_demo:local-demo-only@127.0.0.1:55432/gacha_test
+      TEST_REDIS_URL: redis://127.0.0.1:56379/15
+      VITE_USE_MOCK: '0'
+      VITE_API_BASE: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Install exact lockfile
+        run: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+      - name: Create isolated test database
+        run: >-
+          docker exec ${{ job.services.postgres.id }}
+          psql -U gacha_demo -d gacha_demo -v ON_ERROR_STOP=1
+          -c 'CREATE DATABASE gacha_test;'
+      - name: Generate tokens, lint and typecheck
+        run: |
+          pnpm gen:tokens
+          pnpm lint
+          pnpm typecheck
+          pnpm --filter @aichar/admin-web typecheck
+      - name: Unit and real PostgreSQL / Redis integration tests
+        run: pnpm test
+      - name: Build user H5, admin and WeChat mini-program
+        run: |
+          pnpm build:h5
+          pnpm build:admin
+          pnpm build:mp-weixin
+      - name: Two-process balance, pity and idempotency checks
+        env:
+          NODE_ENV: development
+          API_HOST: 127.0.0.1
+          STORE_DRIVER: pg
+          DATABASE_URL: postgres://gacha_demo:local-demo-only@127.0.0.1:55432/gacha_demo
+          REDIS_URL: redis://127.0.0.1:56379/0
+          REDIS_PREFIX: 'gacha-ci-multiprocess:'
+          RATE_LIMIT: redis
+          SEED: '1'
+          TRUST_PROXY: '0'
+        run: |
+          export JWT_KEYS="ci:$(node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))")"
+          export JWT_ACTIVE_KID=ci
+          pnpm --filter @aichar/api-server check:multiprocess
+      # 对账放在"受控负载"之后（阻断门禁）：上一步刚用两个独立 API 进程对同一账号
+      # 做了 120 次真实抽卡，数据 100% 由 API 产生，因此这条对账是有语义的硬门禁。
+      # 只跑 SELECT、不改数据；FAIL 时退出码 1 直接让流水线红掉。
+      - name: Reconcile after controlled two-process workload (blocking)
+        env:
+          NODE_ENV: development
+          STORE_DRIVER: pg
+          DATABASE_URL: postgres://gacha_demo:local-demo-only@127.0.0.1:55432/gacha_demo
+        run: pnpm --filter @aichar/api-server check:reconcile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Real API browser acceptance
+        env:
+          DEMO_RECORD: '1'
+        run: node tools/demo.mjs e2e-services
+      # E2E 之后再对账一次（同样阻断）。
+      #
+      # 这里的数据全部由 API 产生（浏览器只走 HTTP），所以同样是有语义的门禁。
+      # 上一版曾把它设为 continue-on-error，因为当时发现某个临时账号
+      # 「抽卡券 钱包 0 / 末条流水 1」。后来定位到根因是
+      # `scripts/multi-process-check.ts` 用裸 SQL 清零赠券却不写流水（测试工具的问题，
+      # 不是产品代码），已在同一提交里修好，因此恢复为阻断。
+      - name: Reconcile after browser acceptance (blocking)
+        env:
+          NODE_ENV: development
+          STORE_DRIVER: pg
+          DATABASE_URL: postgres://gacha_demo:local-demo-only@127.0.0.1:55432/gacha_demo
+        run: pnpm --filter @aichar/api-server check:reconcile
+      - name: Preserve browser results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-results-${{ github.run_attempt }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

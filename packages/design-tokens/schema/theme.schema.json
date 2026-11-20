@@ -1,0 +1,356 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AICar theme token file",
+  "description": "主题令牌文件契约：变量名白名单 + 全部必填 + 颜色格式校验。缺一个变量或写错名字，构建直接失败（01 §1.6.1 硬约束 1）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "vars"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "enum": [
+        "goldcloth",
+        "star",
+        "sakura",
+        "cyber",
+        "ink",
+        "fresh",
+        "ocean"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "--bg-0",
+        "--bg-1",
+        "--bg-2",
+        "--bg-3",
+        "--bg-card",
+        "--bg-card-solid",
+        "--bg-elev",
+        "--bg-glass",
+        "--bg-nav",
+        "--bg-tab",
+        "--bg-input",
+        "--bg-hover",
+        "--text-1",
+        "--text-2",
+        "--text-3",
+        "--text-inv",
+        "--accent",
+        "--accent-2",
+        "--accent-3",
+        "--accent-soft",
+        "--line",
+        "--line-2",
+        "--danger",
+        "--danger-soft",
+        "--success",
+        "--warning",
+        "--info",
+        "--rarity-2",
+        "--rarity-3",
+        "--rarity-4",
+        "--rarity-5",
+        "--rarity-2-bg",
+        "--rarity-3-bg",
+        "--rarity-4-bg",
+        "--rarity-5-bg",
+        "--shadow",
+        "--shadow-sm",
+        "--glow",
+        "--glow-5",
+        "--glow-4",
+        "--grad-hero",
+        "--grad-btn",
+        "--grad-btn-2",
+        "--grad-banner",
+        "--scanline",
+        "--device-bezel",
+        "--sb-bg",
+        "--focus",
+        "--grad-art-veil",
+        "--text-on-art",
+        "--text-on-art-muted",
+        "--shadow-art-text",
+        "--text-resource-note"
+      ],
+      "properties": {
+        "--bg-0": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-1": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-2": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-3": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-card": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-card-solid": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-elev": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-glass": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-nav": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-tab": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-input": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--bg-hover": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-1": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-2": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-3": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-inv": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--accent": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--accent-2": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--accent-3": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--accent-soft": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--line": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--line-2": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--danger": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--danger-soft": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--success": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--warning": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--info": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-2": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-3": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-4": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-5": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-2-bg": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-3-bg": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-4-bg": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--rarity-5-bg": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--shadow": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--shadow-sm": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--glow": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--glow-5": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--glow-4": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--grad-hero": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--grad-btn": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--grad-btn-2": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--grad-banner": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--scanline": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--device-bezel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--sb-bg": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--focus": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--grad-art-veil": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-on-art": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-on-art-muted": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--shadow-art-text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        },
+        "--text-resource-note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(#[0-9a-fA-F]{3,8}|rgba?\\([^)]*\\)|linear-gradient\\([^)]*\\)[\\s\\S]*|radial-gradient\\([^)]*\\)[\\s\\S]*|var\\([^)]*\\))$"
+        }
+      }
+    }
+  }
+}

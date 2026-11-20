@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+    "useDefineForClassFields": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@aichar/shared": ["packages/shared/src/index.ts"],
+      "@aichar/shared/schema": ["packages/shared/src/schema/index.ts"],
+      "@aichar/shared/domain": ["packages/shared/src/domain/index.ts"],
+      "@aichar/shared/constants": ["packages/shared/src/constants/index.ts"],
+      "@aichar/shared/format": ["packages/shared/src/format/index.ts"],
+      "@aichar/shared/types": ["packages/shared/src/types/index.ts"],
+      "@aichar/shared/validate": ["packages/shared/src/validate/index.ts"],
+      "@aichar/shared/api": ["packages/shared/src/api/index.ts"],
+      "@aichar/platform": ["packages/platform/src/index.ts"],
+      "@aichar/api-mock": ["packages/api-mock/src/index.ts"],
+      "@aichar/game-config": ["packages/game-config/src/index.ts"],
+      "@aichar/ui": ["packages/ui/src/index.ts"],
+      "@aichar/ui/*": ["packages/ui/src/*"],
+      "@/*": ["apps/user-uniapp/src/*"]
+    }
+  }
+}

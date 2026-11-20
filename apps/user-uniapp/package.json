@@ -1,0 +1,39 @@
+{
+  "name": "@aichar/user-uniapp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "用户端 uni-app（H5 / 微信小程序 / App 同一份代码）",
+  "scripts": {
+    "dev:h5": "uni -p h5",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build -p h5",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "build:app": "uni build -p app"
+  },
+  "dependencies": {
+    "@aichar/api-mock": "workspace:*",
+    "@aichar/design-tokens": "workspace:*",
+    "@aichar/platform": "workspace:*",
+    "@aichar/shared": "workspace:*",
+    "@aichar/ui": "workspace:*",
+    "@dcloudio/uni-app": "3.0.0-alpha-5030620261106001",
+    "@dcloudio/uni-app-plus": "3.0.0-alpha-5030620261106001",
+    "@dcloudio/uni-components": "3.0.0-alpha-5030620261106001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5030620261106001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5030620261106001",
+    "pinia": "2.1.7",
+    "vue": "3.4.21",
+    "vue-router": "^4.3.0",
+    "zod": "^3.23.8",
+    "@aichar/game-config": "workspace:*"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "3.4.31",
+    "@dcloudio/uni-automator": "3.0.0-alpha-5030620261106001",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-5030620261106001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5030620261106001",
+    "sass": "^1.77.8",
+    "vite": "5.2.8"
+  }
+}

@@ -1,0 +1,87 @@
+---
+title: 目标架构（未实现）· 当前代码请见 README
+---
+%% 目标架构（未实现）：图中网关/多副本/Kafka/分表等拓扑均为设计目标，不是当前代码形态。
+%% 当前实现见根 README.md 的「已实现 / 未实现 / 明确不做」表与 docs/04-portfolio-roadmap.md。
+%% 抽卡核心链路时序图（详见 docs/01-architecture-tech-plan.md §2.6 / §4.6 / §4.7）
+%% 服务端：Node.js 24 LTS + NestJS 11（Fastify 适配器）
+%% 关键点：同步链路只碰 Redis，MySQL 全部异步；幂等/扣费/保底在一个 ioredis Lua 脚本内原子完成
+%% 幂等键值 = 自描述前滚日志（PENDING|seed|algVer|configHash|pityBefore|raritySeq|upSeq|balance）
+%% 崩溃补偿：BullMQ repeatable 每 10s 扫 ZSET，PENDING>15s 即前滚重算，SLA P99<20s / P99.9<60s
+%% v1.3 新增：① 前置校验（含支付能力矩阵）② 十连保底只作为第10抽约束 ③ 弱网回查 ④ 理性消费拦截
+sequenceDiagram
+    autonumber
+    participant C as Client(uni-app)
+    participant G as APISIX网关
+    participant D as DrawService(NestJS)
+    participant P as PayAdapter(getPayCapabilities)
+    participant FC as 两级缓存(lru-cache L1 + Redis L2)
+    participant R as Redis Cluster
+    participant MQ as Kafka
+    participant CO as Consumer(apps/consumers)
+    participant DB as MySQL
+    participant J as BullMQ Job
+
+    C->>C: 确认弹窗：按 capabilities 只渲染 true 的支付方式(free>ticket>diamond)
+    C->>G: POST /api/v1/draw/execute {poolId,times,requestId,expectPayType,expectedPoolVersion}
+    G->>G: JWT验签 + 用户/IP/卡池三级限流
+    G->>D: 转发(带 uid、platform、os、traceId)
+    D->>D: zod schema 校验(safeParse) + 风控 + 卡池时间窗校验
+    D->>P: getPayCapabilities(platform, os)
+    P-->>D: {free,ticket,diamond}  // iOS 小程序 = {true,true,false}
+    D->>FC: configCache.get(poolId:version)
+    alt L1(lru-cache)命中
+        FC-->>D: PoolConfig(进程内, 0 网络开销)
+    else L1未命中 → single-flight 收敛(同 key 只放 1 个请求穿透)
+        FC->>R: GET pool:cfg:{poolId}
+        R-->>FC: PoolConfig(JSON, 含版本/权重/保底规则/总次数上限/免费开关)
+        FC-->>D: PoolConfig(回填 L1，TTL 30s±抖动) + 其余等待者共享同一 Promise
+    end
+    D->>D: seed = crypto.randomBytes(8).readBigInt64BE()
+    D->>R: drawScript(keys.length, ...keys, ...args)  // ioredis defineCommand，自动 EVALSHA
+    activate R
+    Note over R: 脚本内原子执行：<br/>0) 前置校验(顺序即错误码)：时间窗/used_count≤total_limit/daily_limit/<br/>   capabilities 允许该支付方式/按 免费>券>钻 择一(不跨币种混扣)<br/>1) SET idem NX → 已存在则返回 idem=1<br/>2) HGET cur 校验余额<br/>3) HINCRBY cur 扣费(HINCRBY used_count)<br/>4) 循环 times 抽：xorshift32 随机 → 稀有度判定 →<br/>   硬保/软保/UP大保/★十连保底仅在 i==times 判定阶段生效(禁止事后改写)<br/>5) HSET pity 最终状态<br/>6) SET idem = PENDING|seed|algVer|configHash|pityBefore|raritySeq|upSeq|balance<br/>(限量层命中时写 pendingStock 标记，由第二段脚本扣库存，见 2.4)
+    R-->>D: {pitySeq[], upSeq[], raritySeq[], balance, usedCount, idem=0}
+    deactivate R
+    alt 前置校验失败
+        D-->>C: 200 {code:30003/30004/30005/30010/30011}  // 不扣费、不推进保底
+    end
+    D->>D: 第二层：同稀有度内权重轮盘选卡(纯函数，无副作用 → 可前滚重算)
+    D->>R: SETEX result:{uid}:{requestId} 600s (结果快照) + idem 置 DONE
+    D->>R: HINCRBY cnt:session:{uid}:{sessionKey} drawCount times  // 理性消费计数(4.7)
+    D->>MQ: producer.send() // 不 await 阻塞响应，失败进 outbox
+    D-->>G: 200 {code:0,data{batchId,cards[],pity,currency,consumeWarn?}}
+    G-->>C: 响应
+    C->>C: 状态机 revealing → 逐张翻牌动画
+    opt consumeWarn 非空(跨越 50/100 阈值)
+        C->>C: 弹窗(标题/正文/三出口全部由服务端下发)：查看统计 / 先休息 / 继续抽取
+    end
+
+    MQ->>CO: DrawCompletedEvent
+    CO->>DB: batch insert draw_record(200行/批) + draw_batch
+    CO->>DB: upsert user_card (ON DUPLICATE KEY UPDATE count=count+1)
+    CO->>DB: upsert user_pity_state 快照(含 used_count)
+    CO->>DB: upsert user_session_counter + user_daily_counter (留证)
+    CO->>DB: 更新 stats 计数
+    Note over CO,DB: 失败重试3次 → 死信Topic → 告警 + 对账补偿
+
+    Note over J: 崩溃补偿（2.3 第7点）：每10s 扫 ZSET idem:pending<br/>score < now-15s → 从 idem 值解析 seed/pity/稀有度序列<br/>→ 前滚重算选卡 → 写结果缓存 + 置 DONE<br/>SLA：P99<20s，P99.9<60s，永不回滚扣费
+
+    rect rgb(240,245,255)
+    Note over C,J: ★ 弱网补单/回查（v1.3 新增，只读，不产生新抽卡）
+    C->>G: GET /api/v1/draw/requests/{requestId}
+    G->>D: 转发
+    D->>R: GET idem:{u:uid}:{requestId}
+    alt 前缀为 PENDING 且结果未就绪
+        D->>R: GET result:{uid}:{requestId}
+        R-->>D: 无(尚未前滚完成)
+        D-->>C: {state:'PENDING', preDeductAmount, estimatedDoneInMs}
+        C->>C: 指数退避轮询 1s/2s/4s(上限15s)，不重发 execute
+    else 前缀为 DONE 或结果缓存命中
+        D-->>C: {state:'DONE', batchId, cards[], pity, currency}
+        C->>C: 直接进结果页(等同首次成功响应)
+    else 前缀为 FAILED 或键不存在
+        D-->>C: {state:'FAILED', failReason, preDeducted:false}
+        C->>C: 允许重试(键不存在可复用同一 requestId；FAILED 用新 requestId)
+    end
+    end

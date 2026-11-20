@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "packages/shared/src/**/*.ts",
+    "packages/game-config/src/**/*.ts",
+    "packages/platform/src/**/*.ts",
+    "packages/api-mock/src/**/*.ts",
+    "apps/user-uniapp/src/**/*.ts",
+    "tools/**/*.ts"
+  ],
+  "exclude": ["**/node_modules", "**/dist"]
+}

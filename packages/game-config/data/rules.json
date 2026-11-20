@@ -1,0 +1,145 @@
+{
+  "ruleVersion": "RULE-2026-11-01-v1.2",
+  "algorithmVersion": "draw-rule-ts-port-v1.2",
+  "effectiveAt": 1793476800000,
+  "timezone": "Asia/Shanghai（北京时间）",
+  "scope": "全量用户",
+  "hardPity": {
+    "rarity": 5,
+    "atDraw": 90
+  },
+  "softPity": {
+    "rarity": 5,
+    "startAt": 74,
+    "stepPerDraw": 0.06
+  },
+  "upGuarantee": {
+    "enabled": true,
+    "upRarity": 5,
+    "afterMissCount": 1
+  },
+  "tenPullRule": {
+    "minRarity": 4,
+    "count": 1
+  },
+  "upRate": 0.5,
+  "baseRate5": 0.006,
+  "baseRate4": 0.051,
+  "rarityRates": [
+    {
+      "rarity": 5,
+      "label": "SSR · 5 星",
+      "baseRate": 0.006,
+      "comprehensiveRate": 0.016,
+      "pityNote": "最多 90 次必出；自第 74 抽起每抽 +6%"
+    },
+    {
+      "rarity": 4,
+      "label": "SR · 4 星",
+      "baseRate": 0.051,
+      "comprehensiveRate": 0.13,
+      "pityNote": "每 10 次必出 SR 及以上"
+    },
+    {
+      "rarity": 3,
+      "label": "R · 3 星",
+      "baseRate": 0.243,
+      "comprehensiveRate": 0.22,
+      "pityNote": "—"
+    },
+    {
+      "rarity": 2,
+      "label": "N · 2 星",
+      "baseRate": 0.7,
+      "comprehensiveRate": 0.634,
+      "pityNote": "—"
+    }
+  ],
+  "convertTable": {
+    "5": {
+      "diamond": 500,
+      "dust": 20
+    },
+    "4": {
+      "diamond": 100,
+      "dust": 8
+    },
+    "3": {
+      "diamond": 20,
+      "dust": 2
+    },
+    "2": {
+      "diamond": 5,
+      "dust": 1
+    }
+  },
+  "guaranteeText": [
+    "SSR（5 星）基础概率 0.600%，含保底综合概率约 1.600%，最多 90 次必出。",
+    "自第 74 抽起，SSR 出率在 0.600% 上每抽 +6%，直至第 90 抽必出。",
+    "限定池出 SSR 时，有 50% 概率为当期 UP；若未获得 UP，则下一次 SSR 必为当期 UP（大保底）。",
+    "SR（4 星）基础概率 5.100%，每 10 次必出 SR 及以上；4 星 UP 无大保底。",
+    "R（3 星）基础概率 24.300%，N（2 星）基础概率 70.000%。",
+    "重复卡自动转化：N / R / SR / SSR = 5 / 20 / 100 / 500 钻石，并附星尘 1 / 2 / 8 / 20。"
+  ],
+  "inheritanceNote": "「黄金十二宫 · 射手座UP」与后续「海皇波塞冬篇」等角色级限定池共享未出 SSR 计数与大保底状态。常驻「圣域常驻」、新手「启程圣衣」独立计数。",
+  "softText": "自第 74 抽起，SSR 出率在基础 0.600% 上每抽 +6%，第 90 抽硬保底必出。公示同时给出基础概率与含保底综合概率。",
+  "upShareText": "限定池出 SSR 时，有 50% 为基础概率获得当期 UP；若未获得 UP，则下一次 SSR 必为当期 UP（大保底）。若当期有两名 UP，则在 UP 内均分。",
+  "shareText": "「黄金十二宫 · 射手座UP」与后续「海皇波塞冬篇」等角色级限定池共享未出 SSR 计数与大保底状态。常驻「圣域常驻」、新手「启程圣衣」独立计数。",
+  "simulation": {
+    "sampleSize": 1000000,
+    "simulatedAt": 1793476800000,
+    "ci95": "±0.08pp"
+  },
+  "warnThresholds": [
+    50,
+    100
+  ],
+  "warnCopy": {
+    "50": {
+      "level": 1,
+      "title": "理性消费提示",
+      "desc": "本会话已抽取 50 次。可以看看近期消耗，或先休息一会儿。",
+      "actions": [
+        {
+          "key": "stats",
+          "label": "查看统计",
+          "type": "ghost"
+        },
+        {
+          "key": "rest",
+          "label": "先休息",
+          "type": "ghost"
+        },
+        {
+          "key": "continue",
+          "label": "继续抽取",
+          "type": "primary"
+        }
+      ]
+    },
+    "100": {
+      "level": 2,
+      "title": "理性消费提示",
+      "desc": "本会话已抽取 100 次。建议先查看累计消耗，合理安排时间与支出。",
+      "actions": [
+        {
+          "key": "stats",
+          "label": "查看统计",
+          "type": "ghost"
+        },
+        {
+          "key": "rest",
+          "label": "先休息",
+          "type": "ghost"
+        },
+        {
+          "key": "continue",
+          "label": "继续抽取",
+          "type": "primary"
+        }
+      ]
+    }
+  },
+  "baseRate3": 0.243,
+  "baseRate2": 0.7
+}

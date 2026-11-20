@@ -1,0 +1,41 @@
+.obs-action, .obs-link, .obs-node, .obs-tool {
+  box-sizing: border-box;
+  font-family: inherit;
+  cursor: pointer;
+  margin: 0;
+  text-shadow: var(--shadow-art-text);
+}
+.obs-action::after, .obs-link::after, .obs-node::after, .obs-tool::after { border: 0; }
+.obs-action {
+  min-height: 46px;
+  padding: 7px 20px;
+  min-width: min(62vw, 280px);
+  background: var(--grad-btn);
+  color: var(--text-inv);
+  border: 1px solid var(--accent-3);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--glow);
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 700;
+  text-shadow: none;
+}
+.obs-actions {
+  position: absolute;
+  left: 5%; right: 5%; bottom: 6%;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.obs-link, .obs-tool {
+  background: transparent; color: var(--text-on-art);
+  font-size: var(--fx-sm); line-height: 1.4; min-height: 34px; padding: 7px 12px;
+}
+.obs-tool {
+  position: absolute; right: 0; top: 0; pointer-events: auto;
+  background: var(--bg-glass); border: 1px solid var(--line-2); border-radius: var(--radius-pill);
+}
+.obs-note { color: var(--text-on-art-muted); font-size: var(--fx-sm); text-shadow: var(--shadow-art-text); }
+@media (orientation: landscape) and (max-height: 600px) {
+  .obs-action { min-height: 38px; font-size: 17px; padding-block: 5px; }
+  .obs-actions { bottom: 3%; }
+}
+

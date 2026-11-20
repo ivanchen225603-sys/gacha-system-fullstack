@@ -1,0 +1,323 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^aichar-button$": "@aichar/ui/src/base/Button.vue",
+      "^aichar-tag$": "@aichar/ui/src/base/Tag.vue",
+      "^aichar-chip$": "@aichar/ui/src/base/Chip.vue",
+      "^aichar-toast$": "@aichar/ui/src/base/Toast.vue",
+      "^aichar-modal$": "@aichar/ui/src/base/Modal.vue",
+      "^aichar-confirm-modal$": "@aichar/ui/src/base/ConfirmModal.vue",
+      "^aichar-section-title$": "@aichar/ui/src/base/SectionTitle.vue",
+      "^aichar-empty-state$": "@aichar/ui/src/base/EmptyState.vue",
+      "^aichar-async-state$": "@aichar/ui/src/base/AsyncState.vue",
+      "^aichar-safe-area$": "@aichar/ui/src/base/SafeArea.vue",
+      "^aichar-scroll-container$": "@aichar/ui/src/base/ScrollContainer.vue",
+      "^aichar-nav-bar$": "@aichar/ui/src/base/NavBar.vue",
+      "^aichar-tab-bar$": "@aichar/ui/src/base/TabBar.vue",
+      "^aichar-pc-nav$": "@aichar/ui/src/base/PCNav.vue",
+      "^aichar-card-placeholder$": "@aichar/ui/src/card/CardPlaceholder.vue",
+      "^aichar-card-art$": "@aichar/ui/src/card/CardArt.vue",
+      "^aichar-card-face$": "@aichar/ui/src/card/CardFace.vue",
+      "^aichar-rarity-badge$": "@aichar/ui/src/card/RarityBadge.vue",
+      "^aichar-pity-bar$": "@aichar/ui/src/card/PityBar.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/splash/index",
+      "style": {
+        "navigationBarTitleText": "AICar 圣域",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/pool/index",
+      "style": {
+        "navigationBarTitleText": "圣域",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/pool/detail",
+      "style": {
+        "navigationBarTitleText": "卡池详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/pool/atlas",
+      "style": {
+        "navigationBarTitleText": "卡池图鉴",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/collection/index",
+      "style": {
+        "navigationBarTitleText": "图鉴",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/collection/bag",
+      "style": {
+        "navigationBarTitleText": "背包",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/collection/detail",
+      "style": {
+        "navigationBarTitleText": "卡牌详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/collection/convert",
+      "style": {
+        "navigationBarTitleText": "卡牌转化",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/settings",
+      "style": {
+        "navigationBarTitleText": "设置",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/themes",
+      "style": {
+        "navigationBarTitleText": "主题",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages/draw",
+      "pages": [
+        {
+          "path": "index",
+          "style": {
+            "navigationBarTitleText": "抽卡",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "result",
+          "style": {
+            "navigationBarTitleText": "抽取结果",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "retry",
+          "style": {
+            "navigationBarTitleText": "结果确认中",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/history",
+      "pages": [
+        {
+          "path": "index",
+          "style": {
+            "navigationBarTitleText": "抽卡记录",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "batch",
+          "style": {
+            "navigationBarTitleText": "批次详情",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "stats",
+          "style": {
+            "navigationBarTitleText": "抽卡统计",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/resource",
+      "pages": [
+        {
+          "path": "shop",
+          "style": {
+            "navigationBarTitleText": "商店",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "wallet",
+          "style": {
+            "navigationBarTitleText": "钱包",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "ledger",
+          "style": {
+            "navigationBarTitleText": "流水明细",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "tasks",
+          "style": {
+            "navigationBarTitleText": "任务",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "tickets",
+          "style": {
+            "navigationBarTitleText": "抽卡券",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "news",
+          "style": {
+            "navigationBarTitleText": "公告",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "news-detail",
+          "style": {
+            "navigationBarTitleText": "公告详情",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "share",
+          "style": {
+            "navigationBarTitleText": "分享",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/compliance",
+      "pages": [
+        {
+          "path": "odds",
+          "style": {
+            "navigationBarTitleText": "概率公示",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "help",
+          "style": {
+            "navigationBarTitleText": "帮助与客服",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "compliance",
+          "style": {
+            "navigationBarTitleText": "合规说明",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "realname",
+          "style": {
+            "navigationBarTitleText": "实名认证",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/dev",
+      "pages": [
+        {
+          "path": "components",
+          "style": {
+            "navigationBarTitleText": "组件预览 · 7 主题",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/pool/index": {
+      "network": "all",
+      "packages": [
+        "pages/draw"
+      ]
+    }
+  },
+  "tabBar": {
+    "color": "#b5b3c7",
+    "selectedColor": "#ffe3a6",
+    "backgroundColor": "#101326",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/pool/index",
+        "text": "首页",
+        "iconPath": "static/observatory/front.png",
+        "selectedIconPath": "static/observatory/front-active.png"
+      },
+      {
+        "pagePath": "pages/collection/index",
+        "text": "图鉴",
+        "iconPath": "static/observatory/gallery.png",
+        "selectedIconPath": "static/observatory/gallery-active.png"
+      },
+      {
+        "pagePath": "pages/collection/bag",
+        "text": "背包",
+        "iconPath": "static/observatory/bag.png",
+        "selectedIconPath": "static/observatory/bag-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "static/observatory/mine.png",
+        "selectedIconPath": "static/observatory/mine-active.png"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "AICar 圣域",
+    "navigationBarBackgroundColor": "#0a0804",
+    "backgroundColor": "#101326",
+    "backgroundColorTop": "#0a0804",
+    "backgroundColorBottom": "#0a0804",
+    "backgroundTextStyle": "light"
+  }
+}

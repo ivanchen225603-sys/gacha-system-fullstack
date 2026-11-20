@@ -1,0 +1,289 @@
+---
+title: 目标架构（未实现）· 当前代码请见 README
+---
+%% 目标架构（未实现）：图中领域类、仓储、分片与消息队列均为设计目标，不是当前代码形态。
+%% 当前实现见根 README.md 的「已实现 / 未实现 / 明确不做」表与 docs/04-portfolio-roadmap.md。
+%% 抽卡系统领域类图（详见 docs/01-architecture-tech-plan.md §3.7）
+%% v1.3：新增资源/任务/商店/内容/计数器/合规六组领域类（原 3.6 类图基础上增量）
+classDiagram
+    direction LR
+    class CardPool {
+        +Long id
+        +String code
+        +String name
+        +int type
+        +int costType
+        +int costSingle
+        +int costTen
+        +String pityShareGroup
+        +int totalLimit
+        +boolean hasFree
+        +String ruleVersion
+        +int currentVersion
+        +int status
+        +LocalDateTime startAt
+        +LocalDateTime endAt
+        +isOpen(now) boolean
+        +getEffectiveVersion(userId, grayRatio) int
+    }
+    class Card {
+        +Long id
+        +String code
+        +String name
+        +String title
+        +int rarity
+        +String series
+        +String attr
+        +String color
+        +String style
+        +String tagline
+        +boolean isLimited
+        +int totalStock
+        +int duplicateToCurrency
+        +String imageUrl
+    }
+    class PoolCardWeight {
+        +Long poolId
+        +Long cardId
+        +int version
+        +int rarity
+        +int weight
+        +boolean isUp
+        +String upGroup
+    }
+    class GuaranteeRule {
+        +Long id
+        +String code
+        +Map rarityWeight
+        +SoftPity softPity
+        +HardPity hardPity
+        +UpGuarantee upGuarantee
+        +TenPullRule tenPullRule
+        +int crossPoolInherit
+        +int version
+        +validate() boolean
+    }
+    class PoolVersion {
+        +Long poolId
+        +int version
+        +String configHash
+        +String snapshotJson
+        +int publishStatus
+        +int grayRatio
+    }
+    class PoolConfig {
+        +CardPool pool
+        +GuaranteeRule rule
+        +List~PoolCardWeight~ weights
+        +Map cardsByRarity
+        +getPoolVersion() int
+        +getConfigHash() String
+    }
+    class PityState {
+        +String userId
+        +String pityGroup
+        +int totalDrawCount
+        +int sinceLastSsr
+        +int sinceLastUr
+        +int softPityCounter
+        +int upMissCount
+        +int usedCount
+        +boolean closed
+        +long version
+        +toRedisHash() Map
+        +fromRedisHash(Map) PityState
+    }
+    class DrawCommand {
+        +String userId
+        +Long poolId
+        +int times
+        +String requestId
+        +int payType
+        +long seed
+    }
+    class DrawResult {
+        +String batchId
+        +List~DrawItem~ items
+        +PityState pityBefore
+        +PityState pityAfter
+        +CurrencySnapshot currency
+        +String algorithmVersion
+        +int poolVersion
+    }
+    class DrawItem {
+        +int seq
+        +Long cardId
+        +int rarity
+        +boolean isUp
+        +boolean isNew
+        +int pityType
+        +Card card
+    }
+    class LuaDrawEngine {
+        +eval(DrawCommand, PoolConfig) LuaDrawOutput
+        -xorshift32(long seed) long
+        -decideRarity(roll, PityState, GuaranteeRule) int
+        -advancePity(PityState, int rarity, boolean isUp) void
+        -decrSegmentStock(poolId, cardId, segments) boolean
+    }
+    class DrawService {
+        +execute(DrawCommand) DrawResult
+        +queryRequestStatus(userId, requestId) RequestStatus
+        +getBatch(userId, batchId) DrawResult
+        -loadConfig(poolId, userId) PoolConfig
+        -pickCardInRarity(PoolConfig, int rarity, long seed) Card
+        -publishEvent(DrawResult) void
+        -cacheResult(requestId, DrawResult) void
+    }
+    class IdempotencyGuard {
+        +tryAcquire(userId, requestId, ttl) AcquireResult
+        +getCachedResult(userId, requestId) DrawResult
+    }
+    class CurrencyService {
+        +getBalance(userId) CurrencySnapshot
+        +deductInLua(userId, type, amount) long
+    }
+    class StockService {
+        +initSegments(poolId, cardId, total, segCount) void
+        +remaining(poolId, cardId) int
+        +compensate(poolId, cardId, reqId) void
+    }
+    class DrawRecordRepository {
+        +batchInsert(List~DrawRecord~) void
+        +pageByUser(userId, query) Page~DrawRecord~
+    }
+    class AdminConfigService {
+        +createDraft(poolId, dto) PoolVersion
+        +publish(poolId, version, grayRatio, operator) void
+        +rollback(poolId, toVersion, operator) void
+        +simulateReplay(poolId, version, sampleSize) SimulateReport
+    }
+    class UserWallet {
+        +String userId
+        +long diamond
+        +long ticket
+        +long dust
+        +int freeToday
+        +Date freeDate
+        +pickPayMethod(times, PayCapabilities, CardPool) int
+    }
+    class CardConvertLog {
+        +String userId
+        +Long cardId
+        +int rarity
+        +int count
+        +int diamondGain
+        +int dustGain
+        +String requestId
+    }
+    class TaskDef {
+        +Long id
+        +String groupName
+        +int rewardType
+        +int rewardAmount
+        +int triggerType
+        +int targetValue
+        +String action
+        +int resetCycle
+    }
+    class TaskProgress {
+        +String userId
+        +Long taskDefId
+        +String periodKey
+        +int progress
+        +int target
+        +boolean completed
+        +boolean claimed
+    }
+    class TaskClaim {
+        +String userId
+        +Long taskDefId
+        +String periodKey
+        +int rewardType
+        +int rewardAmount
+    }
+    class ShopItem {
+        +Long id
+        +String name
+        +int type
+        +int amount
+        +int priceDust
+        +int stockType
+        +int perUserLimit
+        +boolean enabled
+    }
+    class ShopOrder {
+        +String orderNo
+        +String userId
+        +Long itemId
+        +int quantity
+        +int priceDustTotal
+        +int status
+        +String requestId
+    }
+    class Announcement {
+        +Long id
+        +int type
+        +String title
+        +String summary
+        +String body
+        +boolean pin
+        +int status
+        +Date publishAt
+    }
+    class DailyCounter {
+        +String userId
+        +Date statDate
+        +Map freeUsed
+        +Map drawCount
+        +int totalDrawCount
+    }
+    class SessionCounter {
+        +String userId
+        +String sessionKey
+        +int sessionDrawCount
+        +int warnLevel
+        +Date restUntil
+        +checkAndWarn(ComplianceRule, times) ConsumeWarn
+    }
+    class ComplianceRule {
+        +String warnThresholdsJson
+        +String warnCopyJson
+        +int minorDailyLimit
+        +int version
+    }
+    class PayCapabilities {
+        +boolean free
+        +boolean ticket
+        +boolean diamond
+    }
+
+    CardPool "1" --> "1" GuaranteeRule : 引用
+    CardPool "1" --> "*" PoolCardWeight : 版本化配置
+    PoolCardWeight "*" --> "1" Card : 指向
+    CardPool "1" --> "*" PoolVersion : 快照历史
+    PoolConfig "1" o-- "1" CardPool
+    PoolConfig "1" o-- "1" GuaranteeRule
+    PoolConfig "1" o-- "*" PoolCardWeight
+    DrawService ..> PoolConfig : 读取
+    DrawService ..> LuaDrawEngine : 调用
+    DrawService ..> IdempotencyGuard : 幂等
+    DrawService ..> CurrencyService : 扣费
+    LuaDrawEngine ..> PityState : 原子推进
+    LuaDrawEngine ..> StockService : 分段扣减
+    DrawService ..> DrawRecordRepository : 异步落库
+    DrawResult "1" *-- "*" DrawItem
+    DrawResult "1" *-- "1" PityState
+    AdminConfigService ..> PoolVersion : 创建/发布
+    UserWallet "1" .. "1" PityState : 同一 hash tag {u:uid}
+    UserWallet "1" --> "*" CardConvertLog : 转化产出
+    TaskDef "1" --> "*" TaskProgress : 用户进度
+    TaskProgress "1" --> "0..1" TaskClaim : 领取(唯一键幂等)
+    ShopItem "1" --> "*" ShopOrder : 兑换(唯一键幂等)
+    DrawService ..> UserWallet : 扣费/择支付方式
+    DrawService ..> PayCapabilities : 前置校验
+    DrawService ..> SessionCounter : 理性消费计数
+    SessionCounter ..> ComplianceRule : 阈值与文案
+    AdminConfigService ..> TaskDef : 配置
+    AdminConfigService ..> ShopItem : 配置
+    AdminConfigService ..> Announcement : 发布

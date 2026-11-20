@@ -1,0 +1,327 @@
+[
+  {
+    "id": "pool_star",
+    "code": "pool_star",
+    "name": "黄金十二宫 · 射手座UP",
+    "type": 2,
+    "status": 2,
+    "startAt": 1793476800000,
+    "endAt": 1795291199000,
+    "pityGroup": "limited_s1",
+    "shareWith": "与后续限定池共享保底进度",
+    "hasUp": true,
+    "up5": [
+      "c5_01",
+      "c5_02"
+    ],
+    "up4": [
+      "c4_01",
+      "c4_02",
+      "c4_05"
+    ],
+    "off5": [
+      "c5_05",
+      "c5_06",
+      "c5_07",
+      "c5_08"
+    ],
+    "pool5": [
+      "c5_01",
+      "c5_02",
+      "c5_05",
+      "c5_06",
+      "c5_07",
+      "c5_08"
+    ],
+    "pool4": [
+      "c4_01",
+      "c4_02",
+      "c4_03",
+      "c4_04",
+      "c4_05",
+      "c4_07",
+      "c4_08",
+      "c4_09",
+      "c4_12"
+    ],
+    "pool3": [
+      "c3_01",
+      "c3_02",
+      "c3_03",
+      "c3_04",
+      "c3_05",
+      "c3_07",
+      "c3_08",
+      "c3_10"
+    ],
+    "costType": 1,
+    "costSingle": 160,
+    "costTen": 1600,
+    "dailyLimit": 0,
+    "totalLimit": 0,
+    "hasFree": true,
+    "ruleVersion": "RULE-2026-11-01-v1.2",
+    "tagline": "黄金箭指向圣域的夜空",
+    "desc": "当期 UP：射手座 艾奥罗斯、狮子座 艾奥里亚。SSR（黄金圣斗士 / 神明）与后续角色级限定池共享保底，歪后下次必中当期 UP。",
+    "sortWeight": 100,
+    "coverUrl": "/static/pools/pool_star.jpg",
+    "pool2": [
+      "c2_01",
+      "c2_02",
+      "c2_03",
+      "c2_04",
+      "c2_05",
+      "c2_06",
+      "c2_07",
+      "c2_08"
+    ]
+  },
+  {
+    "id": "pool_perm",
+    "code": "pool_perm",
+    "name": "圣域常驻",
+    "type": 1,
+    "status": 2,
+    "startAt": 1767211200000,
+    "endAt": null,
+    "pityGroup": "permanent",
+    "shareWith": "常驻池独立保底，不与限定池共享",
+    "hasUp": false,
+    "up5": [],
+    "up4": [],
+    "off5": [],
+    "pool5": [
+      "c5_05",
+      "c5_07",
+      "c5_10",
+      "c5_11",
+      "c5_13"
+    ],
+    "pool4": [
+      "c4_02",
+      "c4_04",
+      "c4_06",
+      "c4_07",
+      "c4_08",
+      "c4_11",
+      "c4_12"
+    ],
+    "pool3": [
+      "c3_01",
+      "c3_02",
+      "c3_03",
+      "c3_04",
+      "c3_05",
+      "c3_06",
+      "c3_07",
+      "c3_08",
+      "c3_09",
+      "c3_10"
+    ],
+    "costType": 1,
+    "costSingle": 160,
+    "costTen": 1600,
+    "dailyLimit": 0,
+    "totalLimit": 0,
+    "hasFree": false,
+    "ruleVersion": "RULE-2026-11-01-v1.2",
+    "tagline": "永远向圣斗士敞开的圣域",
+    "desc": "常驻图鉴池，可抽出多位 SSR 黄金圣斗士与雅典娜。保底独立计算，不含当期限定 UP。",
+    "sortWeight": 99,
+    "coverUrl": "/static/pools/pool_perm.jpg",
+    "pool2": [
+      "c2_01",
+      "c2_02",
+      "c2_03",
+      "c2_04",
+      "c2_05",
+      "c2_06",
+      "c2_07",
+      "c2_08"
+    ]
+  },
+  {
+    "id": "pool_beginner",
+    "code": "pool_beginner",
+    "name": "启程圣衣",
+    "type": 3,
+    "status": 2,
+    "startAt": 1767211200000,
+    "endAt": null,
+    "pityGroup": "beginner",
+    "shareWith": "新手池独立计数，至多抽取 50 次",
+    "hasUp": false,
+    "up5": [],
+    "up4": [
+      "c4_02",
+      "c4_07"
+    ],
+    "off5": [],
+    "pool5": [
+      "c5_07",
+      "c5_11"
+    ],
+    "pool4": [
+      "c4_02",
+      "c4_04",
+      "c4_07",
+      "c4_08"
+    ],
+    "pool3": [
+      "c3_01",
+      "c3_02",
+      "c3_03",
+      "c3_04",
+      "c3_07"
+    ],
+    "costType": 1,
+    "costSingle": 160,
+    "costTen": 1600,
+    "dailyLimit": 0,
+    "totalLimit": 50,
+    "hasFree": true,
+    "ruleVersion": "RULE-2026-11-01-v1.2",
+    "tagline": "送给新圣斗士的第一件圣衣",
+    "desc": "仅可抽取 50 次。前 10 次十连必出 SR 及以上。适合熟悉抽卡节奏，完成后池将关闭。",
+    "sortWeight": 98,
+    "coverUrl": "/static/pools/pool_perm.jpg",
+    "pool2": [
+      "c2_01",
+      "c2_02",
+      "c2_03",
+      "c2_04",
+      "c2_05",
+      "c2_06",
+      "c2_07",
+      "c2_08"
+    ]
+  },
+  {
+    "id": "pool_ocean",
+    "code": "pool_ocean",
+    "name": "海皇波塞冬篇",
+    "type": 2,
+    "status": 2,
+    "startAt": 1795291200000,
+    "endAt": 1797105599000,
+    "pityGroup": "limited_s1",
+    "shareWith": "与「黄金十二宫 · 射手座UP」共享保底进度",
+    "hasUp": true,
+    "up5": [
+      "c5_03",
+      "c5_09"
+    ],
+    "up4": [
+      "c4_10",
+      "c4_06",
+      "c4_03"
+    ],
+    "off5": [
+      "c5_05",
+      "c5_06",
+      "c5_07",
+      "c5_08"
+    ],
+    "pool5": [
+      "c5_03",
+      "c5_09",
+      "c5_05",
+      "c5_06",
+      "c5_07",
+      "c5_08"
+    ],
+    "pool4": [
+      "c4_03",
+      "c4_06",
+      "c4_10",
+      "c4_01",
+      "c4_08"
+    ],
+    "pool3": [
+      "c3_01",
+      "c3_06",
+      "c3_02",
+      "c3_05"
+    ],
+    "costType": 1,
+    "costSingle": 160,
+    "costTen": 1600,
+    "dailyLimit": 0,
+    "totalLimit": 0,
+    "hasFree": false,
+    "ruleVersion": "RULE-2026-11-01-v1.2",
+    "tagline": "下一程，潜入七柱海洋",
+    "desc": "即将开启。UP：海皇 波塞冬、海龙 卡农。开启后继承当前限定池保底与大保底状态。",
+    "sortWeight": 97,
+    "coverUrl": "/static/pools/pool_ocean.jpg",
+    "pool2": [
+      "c2_01",
+      "c2_02",
+      "c2_03",
+      "c2_04",
+      "c2_05",
+      "c2_06",
+      "c2_07",
+      "c2_08"
+    ]
+  },
+  {
+    "id": "pool_aurora",
+    "code": "pool_aurora",
+    "name": "黄金十二宫 · 处女座UP",
+    "type": 2,
+    "status": 2,
+    "startAt": 1791662400000,
+    "endAt": 1793476799000,
+    "pityGroup": "limited_s1",
+    "shareWith": "已结束，保底进度已继承至「黄金十二宫 · 射手座UP」",
+    "hasUp": true,
+    "up5": [
+      "c5_04"
+    ],
+    "up4": [
+      "c4_03",
+      "c4_12"
+    ],
+    "off5": [
+      "c5_05",
+      "c5_07"
+    ],
+    "pool5": [
+      "c5_04",
+      "c5_05",
+      "c5_07"
+    ],
+    "pool4": [
+      "c4_03",
+      "c4_12",
+      "c4_08"
+    ],
+    "pool3": [
+      "c3_01",
+      "c3_02",
+      "c3_10"
+    ],
+    "costType": 1,
+    "costSingle": 160,
+    "costTen": 1600,
+    "dailyLimit": 0,
+    "totalLimit": 0,
+    "hasFree": false,
+    "ruleVersion": "RULE-2026-10-11-v1.1",
+    "tagline": "上一期的天舞宝轮，已收入图鉴",
+    "desc": "本期已结束。若你曾在本池积累保底，进度已自动带到当前限定池。",
+    "sortWeight": 96,
+    "coverUrl": "/static/pools/pool_aurora.jpg",
+    "pool2": [
+      "c2_01",
+      "c2_02",
+      "c2_03",
+      "c2_04",
+      "c2_05",
+      "c2_06",
+      "c2_07",
+      "c2_08"
+    ]
+  }
+]

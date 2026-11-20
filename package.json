@@ -1,0 +1,47 @@
+{
+  "name": "aichar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "抽卡系统 · 全栈求职演示（用户端 / 管理后台 / PostgreSQL / Redis）",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev:user": "pnpm gen:tokens && pnpm --filter @aichar/user-uniapp dev:h5",
+    "dev:admin": "pnpm --filter @aichar/admin-web dev",
+    "build:h5": "pnpm gen:tokens && pnpm --filter @aichar/user-uniapp build:h5",
+    "build:mp-weixin": "pnpm gen:tokens && pnpm --filter @aichar/user-uniapp build:mp-weixin",
+    "build:app": "pnpm gen:tokens && pnpm --filter @aichar/user-uniapp build:app",
+    "gen:tokens": "pnpm --filter @aichar/design-tokens gen",
+    "gen:fixtures": "node tools/gen-fixtures.mjs",
+    "lint": "pnpm lint:js && pnpm lint:style",
+    "lint:js": "eslint \"packages/**/*.{ts,vue}\" \"apps/**/*.{ts,vue}\" --max-warnings 0",
+    "lint:style": "stylelint \"packages/**/*.{scss,vue,css}\" \"apps/**/*.{scss,vue,css}\" --allow-empty-input --cache",
+    "typecheck": "tsc -b --pretty false && pnpm --filter @aichar/api-server typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "playwright test",
+    "format": "prettier --write \"{packages,apps,tools}/**/*.{ts,tsx,vue,json,md,scss}\"",
+    "demo": "node tools/demo.mjs",
+    "bench:draw": "node tools/bench-draw.mjs",
+    "build:admin": "pnpm gen:tokens && pnpm --filter @aichar/admin-web build"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "autocannon": "8.0.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-aichar": "workspace:*",
+    "eslint-plugin-vue": "^9.27.0",
+    "postcss-html": "^1.7.0",
+    "postcss-scss": "^4.0.9",
+    "prettier": "^3.3.3",
+    "stylelint": "^16.9.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.9",
+    "vue-eslint-parser": "^9.4.3"
+  }
+}

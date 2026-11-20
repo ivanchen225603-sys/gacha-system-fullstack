@@ -1,0 +1,388 @@
+/* AICar 抽卡系统 · 主题变量（无外部依赖） */
+
+:root,
+[data-theme="star"] {
+  --theme-id: star;
+  --theme-name: 星穹暗夜;
+  --bg-0: #07090f;
+  --bg-1: #0c1020;
+  --bg-2: #141a2e;
+  --bg-3: #1c2440;
+  --bg-card: rgba(18, 24, 44, 0.88);
+  --bg-card-solid: #151c34;
+  --bg-elev: #1e2744;
+  --bg-glass: rgba(12, 16, 32, 0.72);
+  --bg-nav: rgba(8, 10, 20, 0.92);
+  --bg-tab: rgba(10, 12, 22, 0.96);
+  --bg-input: rgba(255, 255, 255, 0.06);
+  --bg-hover: rgba(201, 164, 106, 0.12);
+  --text-1: #f6f2ea;
+  --text-2: #b8b3c9;
+  --text-3: #7c7890;
+  --text-inv: #1a140c;
+  --accent: #d4b072;
+  --accent-2: #7b93ff;
+  --accent-3: #c084fc;
+  --accent-soft: rgba(212, 176, 114, 0.16);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(212, 176, 114, 0.28);
+  --danger: #f07178;
+  --danger-soft: rgba(240, 113, 120, 0.14);
+  --success: #7fd1ae;
+  --warning: #e8c36a;
+  --info: #7b93ff;
+  --rarity-2: #9aa0a6;
+  --rarity-3: #6ea8d6;
+  --rarity-4: #c084fc;
+  --rarity-5: #f5c14a;
+  --rarity-2-bg: linear-gradient(160deg, #2a2a2c, #3a3a40);
+  --rarity-3-bg: linear-gradient(160deg, #1a2740, #243656);
+  --rarity-4-bg: linear-gradient(160deg, #2a1a44, #4a2a6e);
+  --rarity-5-bg: linear-gradient(160deg, #3a2a10, #6a4a18 50%, #3a2a10);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --glow: 0 0 32px rgba(212, 176, 114, 0.28);
+  --glow-5: 0 0 40px rgba(245, 193, 74, 0.45);
+  --glow-4: 0 0 28px rgba(192, 132, 252, 0.4);
+  --grad-hero: linear-gradient(135deg, #1a1540 0%, #0c1020 40%, #1a1030 100%);
+  --grad-btn: linear-gradient(180deg, #e8c98a, #c9a056);
+  --grad-btn-2: linear-gradient(180deg, #8ea2ff, #5a6ee8);
+  --grad-banner: radial-gradient(120% 80% at 80% 0%, rgba(123, 147, 255, 0.28), transparent 50%),
+    radial-gradient(90% 60% at 10% 100%, rgba(212, 176, 114, 0.18), transparent 50%),
+    linear-gradient(160deg, #16122e, #0c1020);
+  --scanline: rgba(123, 147, 255, 0.04);
+  --device-bezel: #1a1d27;
+  --sb-bg: #000;
+  --focus: #e8c98a;
+}
+
+[data-theme="sakura"] {
+  --theme-id: sakura;
+  --theme-name: 樱花粉;
+  --bg-0: #2a1820;
+  --bg-1: #3a222c;
+  --bg-2: #4a2c38;
+  --bg-3: #5a3844;
+  --bg-card: rgba(58, 34, 44, 0.9);
+  --bg-card-solid: #432833;
+  --bg-elev: #52303c;
+  --bg-glass: rgba(42, 24, 32, 0.75);
+  --bg-nav: rgba(36, 20, 28, 0.94);
+  --bg-tab: rgba(32, 18, 24, 0.96);
+  --bg-input: rgba(255, 230, 236, 0.08);
+  --bg-hover: rgba(255, 180, 198, 0.14);
+  --text-1: #fff5f7;
+  --text-2: #e8c4ce;
+  --text-3: #b88a96;
+  --text-inv: #3a1820;
+  --accent: #ffb6c8;
+  --accent-2: #ff8fab;
+  --accent-3: #f0c27a;
+  --accent-soft: rgba(255, 182, 200, 0.18);
+  --line: rgba(255, 220, 228, 0.12);
+  --line-2: rgba(255, 182, 200, 0.35);
+  --danger: #ff7a8a;
+  --danger-soft: rgba(255, 122, 138, 0.16);
+  --success: #8ed9b6;
+  --warning: #f0c27a;
+  --info: #ff8fab;
+  --rarity-2: #9aa0a6;
+  --rarity-3: #8ec5e8;
+  --rarity-4: #e89ad4;
+  --rarity-5: #ffd29a;
+  --rarity-2-bg: linear-gradient(160deg, #2a2a2c, #3a3a40);
+  --rarity-3-bg: linear-gradient(160deg, #2a3048, #3a4860);
+  --rarity-4-bg: linear-gradient(160deg, #4a2040, #6a3870);
+  --rarity-5-bg: linear-gradient(160deg, #4a2830, #7a4050 50%, #4a2830);
+  --shadow: 0 12px 40px rgba(40, 10, 20, 0.45);
+  --shadow-sm: 0 4px 16px rgba(40, 10, 20, 0.3);
+  --glow: 0 0 32px rgba(255, 182, 200, 0.32);
+  --glow-5: 0 0 40px rgba(255, 210, 154, 0.45);
+  --glow-4: 0 0 28px rgba(232, 154, 212, 0.4);
+  --grad-hero: linear-gradient(135deg, #5a3040 0%, #2a1820 45%, #4a2838 100%);
+  --grad-btn: linear-gradient(180deg, #ffc8d4, #ff8fab);
+  --grad-btn-2: linear-gradient(180deg, #f0c27a, #d4a05a);
+  --grad-banner: radial-gradient(120% 80% at 90% 0%, rgba(255, 182, 200, 0.35), transparent 50%),
+    radial-gradient(80% 50% at 0% 100%, rgba(240, 194, 122, 0.2), transparent 50%),
+    linear-gradient(160deg, #4a2834, #2a1820);
+  --scanline: rgba(255, 182, 200, 0.05);
+  --device-bezel: #2a1a20;
+  --sb-bg: #1a1014;
+  --focus: #ffb6c8;
+}
+
+[data-theme="cyber"] {
+  --theme-id: cyber;
+  --theme-name: 赛博霓虹;
+  --bg-0: #05060a;
+  --bg-1: #0a0c14;
+  --bg-2: #10141e;
+  --bg-3: #181e2c;
+  --bg-card: rgba(12, 16, 26, 0.9);
+  --bg-card-solid: #121824;
+  --bg-elev: #1a2232;
+  --bg-glass: rgba(6, 8, 14, 0.78);
+  --bg-nav: rgba(6, 8, 14, 0.95);
+  --bg-tab: rgba(4, 6, 12, 0.97);
+  --bg-input: rgba(0, 255, 240, 0.06);
+  --bg-hover: rgba(0, 255, 240, 0.1);
+  --text-1: #e8ffff;
+  --text-2: #9ad4d8;
+  --text-3: #5a8088;
+  --text-inv: #041016;
+  --accent: #00f0e0;
+  --accent-2: #ff2bd6;
+  --accent-3: #7c5cff;
+  --accent-soft: rgba(0, 240, 224, 0.12);
+  --line: rgba(0, 240, 224, 0.12);
+  --line-2: rgba(0, 240, 224, 0.4);
+  --danger: #ff4d6d;
+  --danger-soft: rgba(255, 77, 109, 0.16);
+  --success: #00f0a8;
+  --warning: #f0e000;
+  --info: #00c8f0;
+  --rarity-2: #9aa0a6;
+  --rarity-3: #4ecbff;
+  --rarity-4: #ff2bd6;
+  --rarity-5: #f0e000;
+  --rarity-2-bg: linear-gradient(160deg, #2a2a2c, #3a3a40);
+  --rarity-3-bg: linear-gradient(160deg, #0a2030, #123040);
+  --rarity-4-bg: linear-gradient(160deg, #2a0a28, #4a1848);
+  --rarity-5-bg: linear-gradient(160deg, #2a2808, #4a4408 50%, #2a2808);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --glow: 0 0 32px rgba(0, 240, 224, 0.35);
+  --glow-5: 0 0 40px rgba(240, 224, 0, 0.5);
+  --glow-4: 0 0 28px rgba(255, 43, 214, 0.45);
+  --grad-hero: linear-gradient(135deg, #12081c 0%, #05060a 40%, #061820 100%);
+  --grad-btn: linear-gradient(180deg, #5ffaf0, #00c8b8);
+  --grad-btn-2: linear-gradient(180deg, #ff6ae0, #c010a0);
+  --grad-banner: radial-gradient(100% 80% at 100% 0%, rgba(255, 43, 214, 0.22), transparent 46%),
+    radial-gradient(80% 60% at 0% 100%, rgba(0, 240, 224, 0.2), transparent 50%),
+    linear-gradient(160deg, #0a1220, #05060a);
+  --scanline: rgba(0, 240, 224, 0.05);
+  --device-bezel: #0a0c10;
+  --sb-bg: #000;
+  --focus: #00f0e0;
+}
+
+[data-theme="ink"] {
+  --theme-id: ink;
+  --theme-name: 古风水墨;
+  --bg-0: #1a1814;
+  --bg-1: #242119;
+  --bg-2: #2e2a20;
+  --bg-3: #3a3528;
+  --bg-card: rgba(40, 36, 28, 0.9);
+  --bg-card-solid: #2c281e;
+  --bg-elev: #3a3428;
+  --bg-glass: rgba(26, 24, 20, 0.78);
+  --bg-nav: rgba(20, 18, 14, 0.94);
+  --bg-tab: rgba(16, 14, 12, 0.96);
+  --bg-input: rgba(232, 220, 190, 0.07);
+  --bg-hover: rgba(184, 50, 50, 0.12);
+  --text-1: #f3ead4;
+  --text-2: #c4b89a;
+  --text-3: #8a8068;
+  --text-inv: #f3ead4;
+  --accent: #c44a3a;
+  --accent-2: #c4a86a;
+  --accent-3: #6a8a7a;
+  --accent-soft: rgba(196, 74, 58, 0.16);
+  --line: rgba(243, 234, 212, 0.1);
+  --line-2: rgba(196, 74, 58, 0.4);
+  --danger: #d45444;
+  --danger-soft: rgba(212, 84, 68, 0.16);
+  --success: #7aaa8a;
+  --warning: #c4a86a;
+  --info: #6a8a9a;
+  --rarity-2: #9aa0a6;
+  --rarity-3: #6a8a9a;
+  --rarity-4: #8a6aaa;
+  --rarity-5: #d4b46a;
+  --rarity-2-bg: linear-gradient(160deg, #2a2a2c, #3a3a40);
+  --rarity-3-bg: linear-gradient(160deg, #243038, #2c3840);
+  --rarity-4-bg: linear-gradient(160deg, #2c2438, #3c3050);
+  --rarity-5-bg: linear-gradient(160deg, #3a3018, #5a4820 50%, #3a3018);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --glow: 0 0 28px rgba(196, 74, 58, 0.25);
+  --glow-5: 0 0 40px rgba(212, 180, 106, 0.4);
+  --glow-4: 0 0 28px rgba(138, 106, 170, 0.35);
+  --grad-hero: linear-gradient(135deg, #2e2a20 0%, #1a1814 50%, #242820 100%);
+  --grad-btn: linear-gradient(180deg, #d45a4a, #a83828);
+  --grad-btn-2: linear-gradient(180deg, #d4b87a, #a88848);
+  --grad-banner: radial-gradient(100% 80% at 90% 10%, rgba(196, 74, 58, 0.18), transparent 50%),
+    radial-gradient(80% 50% at 0% 100%, rgba(196, 168, 106, 0.14), transparent 50%),
+    linear-gradient(160deg, #2a261c, #1a1814);
+  --scanline: rgba(243, 234, 212, 0.03);
+  --device-bezel: #1c1a16;
+  --sb-bg: #12100c;
+  --focus: #c4a86a;
+}
+
+[data-theme="fresh"] {
+  --theme-id: fresh;
+  --theme-name: 清新浅色;
+  --bg-0: #f3f6f8;
+  --bg-1: #e8eef2;
+  --bg-2: #ffffff;
+  --bg-3: #f7fafc;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #ffffff;
+  --bg-elev: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-nav: rgba(255, 255, 255, 0.94);
+  --bg-tab: rgba(255, 255, 255, 0.97);
+  --bg-input: rgba(15, 40, 55, 0.05);
+  --bg-hover: rgba(20, 150, 150, 0.08);
+  --text-1: #1a2a32;
+  --text-2: #4a5e68;
+  --text-3: #5c6f78;
+  --text-inv: #ffffff;
+  --accent: #0f7b77;
+  --accent-2: #1f68c9;
+  --accent-3: #a8551a;
+  --accent-soft: rgba(26, 154, 150, 0.12);
+  --line: rgba(20, 40, 50, 0.1);
+  --line-2: rgba(26, 154, 150, 0.4);
+  --danger: #b53232;
+  --danger-soft: rgba(224, 82, 82, 0.12);
+  --success: #127a52;
+  --warning: #8f6a12;
+  --info: #1f68c9;
+  --rarity-2: #7a8a90;
+  --rarity-3: #1f5f9e;
+  --rarity-4: #6a2fb0;
+  --rarity-5: #7d5a0c;
+  --rarity-2-bg: linear-gradient(160deg, #e8ecee, #d4dce0);
+  --rarity-3-bg: linear-gradient(160deg, #dae9f5, #c8daed);
+  --rarity-4-bg: linear-gradient(160deg, #e8d8f8, #d4c0f0);
+  --rarity-5-bg: linear-gradient(160deg, #f8ecd0, #f0dca8 50%, #f8ecd0);
+  --shadow: 0 12px 36px rgba(20, 40, 50, 0.1);
+  --shadow-sm: 0 4px 14px rgba(20, 40, 50, 0.08);
+  --glow: 0 0 24px rgba(26, 154, 150, 0.2);
+  --glow-5: 0 0 32px rgba(212, 160, 42, 0.35);
+  --glow-4: 0 0 24px rgba(138, 74, 212, 0.3);
+  --grad-hero: linear-gradient(135deg, #dcecf0 0%, #f3f6f8 45%, #e8f0e8 100%);
+  --grad-btn: linear-gradient(180deg, #14827d, #0b6a66);
+  --grad-btn-2: linear-gradient(180deg, #2470cc, #1a4f9e);
+  --grad-banner: radial-gradient(100% 80% at 90% 0%, rgba(26, 154, 150, 0.18), transparent 50%),
+    radial-gradient(80% 50% at 0% 100%, rgba(42, 122, 224, 0.1), transparent 50%),
+    linear-gradient(160deg, #e4eef2, #f7fafc);
+  --scanline: rgba(26, 154, 150, 0.04);
+  --device-bezel: #2a3036;
+  --sb-bg: #1a2024;
+  --focus: #0f7d79;
+}
+
+[data-theme="ocean"] {
+  --theme-id: ocean;
+  --theme-name: 海洋蓝;
+  --bg-0: #07141e;
+  --bg-1: #0b1c2a;
+  --bg-2: #102838;
+  --bg-3: #163448;
+  --bg-card: rgba(12, 32, 48, 0.9);
+  --bg-card-solid: #123044;
+  --bg-elev: #183c54;
+  --bg-glass: rgba(7, 20, 30, 0.75);
+  --bg-nav: rgba(6, 18, 28, 0.94);
+  --bg-tab: rgba(5, 16, 24, 0.96);
+  --bg-input: rgba(160, 220, 240, 0.08);
+  --bg-hover: rgba(80, 200, 220, 0.12);
+  --text-1: #eaf6fa;
+  --text-2: #a8c8d4;
+  --text-3: #6a8a98;
+  --text-inv: #062028;
+  --accent: #3ec8d8;
+  --accent-2: #f0c060;
+  --accent-3: #4a9ae0;
+  --accent-soft: rgba(62, 200, 216, 0.14);
+  --line: rgba(180, 220, 230, 0.1);
+  --line-2: rgba(62, 200, 216, 0.4);
+  --danger: #f08080;
+  --danger-soft: rgba(240, 128, 128, 0.14);
+  --success: #50d0a8;
+  --warning: #f0c060;
+  --info: #3ec8d8;
+  --rarity-2: #9aa0a6;
+  --rarity-3: #5ab4e0;
+  --rarity-4: #7a9aff;
+  --rarity-5: #f0c060;
+  --rarity-2-bg: linear-gradient(160deg, #2a2a2c, #3a3a40);
+  --rarity-3-bg: linear-gradient(160deg, #0c3048, #164860);
+  --rarity-4-bg: linear-gradient(160deg, #1a2048, #2a3870);
+  --rarity-5-bg: linear-gradient(160deg, #2a3010, #4a4820 50%, #2a3010);
+  --shadow: 0 12px 40px rgba(0, 8, 16, 0.45);
+  --shadow-sm: 0 4px 16px rgba(0, 8, 16, 0.3);
+  --glow: 0 0 32px rgba(62, 200, 216, 0.3);
+  --glow-5: 0 0 40px rgba(240, 192, 96, 0.45);
+  --glow-4: 0 0 28px rgba(122, 154, 255, 0.4);
+  --grad-hero: linear-gradient(135deg, #0c3048 0%, #07141e 45%, #0a2430 100%);
+  --grad-btn: linear-gradient(180deg, #5ad8e4, #20a8b8);
+  --grad-btn-2: linear-gradient(180deg, #f0c878, #d4a040);
+  --grad-banner: radial-gradient(120% 80% at 90% 0%, rgba(62, 200, 216, 0.28), transparent 50%),
+    radial-gradient(80% 50% at 0% 100%, rgba(240, 192, 96, 0.12), transparent 50%),
+    linear-gradient(160deg, #0c2838, #07141e);
+  --scanline: rgba(62, 200, 216, 0.05);
+  --device-bezel: #0a161c;
+  --sb-bg: #041018;
+  --focus: #3ec8d8;
+}
+
+
+[data-theme="goldcloth"] {
+  --theme-id: goldcloth;
+  --theme-name: 黄金圣衣;
+  --bg-0: #0a0804;
+  --bg-1: #120e08;
+  --bg-2: #1c160c;
+  --bg-3: #2a2010;
+  --bg-card: rgba(22, 16, 8, 0.9);
+  --bg-card-solid: #1a140c;
+  --bg-elev: #2a2014;
+  --bg-glass: rgba(10, 8, 4, 0.78);
+  --bg-nav: rgba(8, 6, 2, 0.94);
+  --bg-tab: rgba(6, 4, 2, 0.97);
+  --bg-input: rgba(232, 193, 90, 0.08);
+  --bg-hover: rgba(232, 193, 90, 0.12);
+  --text-1: #f8efd4;
+  --text-2: #c4b48a;
+  --text-3: #8a7a54;
+  --text-inv: #1a1408;
+  --accent: #e8c15a;
+  --accent-2: #c9a056;
+  --accent-3: #f5e6b8;
+  --accent-soft: rgba(232, 193, 90, 0.16);
+  --line: rgba(245, 230, 184, 0.1);
+  --line-2: rgba(232, 193, 90, 0.42);
+  --danger: #e07060;
+  --danger-soft: rgba(224, 112, 96, 0.16);
+  --success: #8aba7a;
+  --warning: #e8c15a;
+  --info: #c9a056;
+  --rarity-2: #9aa0a6;
+  --rarity-3: #b8c0c8;
+  --rarity-4: #c9a07a;
+  --rarity-5: #f0d078;
+  --rarity-2-bg: linear-gradient(160deg, #2a2a2c, #3a3a40);
+  --rarity-3-bg: linear-gradient(160deg, #1a2228, #2a343c);
+  --rarity-4-bg: linear-gradient(160deg, #2a2018, #4a3420);
+  --rarity-5-bg: linear-gradient(160deg, #2a2008, #6a5018 50%, #2a2008);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --glow: 0 0 32px rgba(232, 193, 90, 0.32);
+  --glow-5: 0 0 40px rgba(240, 208, 120, 0.5);
+  --glow-4: 0 0 28px rgba(201, 160, 122, 0.4);
+  --grad-hero: linear-gradient(135deg, #2a1c08 0%, #0a0804 40%, #1a1208 100%);
+  --grad-btn: linear-gradient(180deg, #f0d078, #c9a056);
+  --grad-btn-2: linear-gradient(180deg, #d4b06a, #8a6b28);
+  --grad-banner: radial-gradient(120% 80% at 80% 0%, rgba(232, 193, 90, 0.28), transparent 50%),
+    radial-gradient(90% 60% at 10% 100%, rgba(154, 107, 32, 0.22), transparent 50%),
+    linear-gradient(160deg, #1c1408, #0a0804);
+  --scanline: rgba(232, 193, 90, 0.05);
+  --device-bezel: #14100a;
+  --sb-bg: #000;
+  --focus: #e8c15a;
+}

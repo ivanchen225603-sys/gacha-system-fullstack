@@ -1,0 +1,18 @@
+{
+  "name": "@aichar/platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "三端差异唯一收敛点：storage/request/router/toast/pay/layout/haptics …",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./env": "./src/env.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@aichar/api-mock": "workspace:*",
+    "@aichar/shared": "workspace:*"
+  }
+}

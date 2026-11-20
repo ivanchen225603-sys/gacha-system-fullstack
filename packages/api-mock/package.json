@@ -1,0 +1,18 @@
+{
+  "name": "@aichar/api-mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "M0 唯一数据源：35 条接口的确定性 mock（内存 store + 可复现 PRNG + 场景参数）",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@aichar/shared": "workspace:*",
+    "zod": "^3.23.8",
+    "@aichar/game-config": "workspace:*"
+  }
+}

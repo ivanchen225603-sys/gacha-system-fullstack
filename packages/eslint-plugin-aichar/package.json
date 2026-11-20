@@ -1,0 +1,7 @@
+{
+  "name": "eslint-plugin-aichar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "M0 一致性防线的两条自定义 ESLint 规则",
+  "main": "index.cjs"
+}

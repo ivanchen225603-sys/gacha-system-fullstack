@@ -1,0 +1,26 @@
+{
+  "name": "@aichar/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "7 套主题的唯一天然真源：tokens.base.json + themes/*.json → dist/*",
+  "exports": {
+    ".": "./dist/tokens.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.scss": "./dist/tokens.scss",
+    "./uni-theme.json": "./dist/uni-theme.json",
+    "./card-styles.css": "./dist/card-styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "themes",
+    "tokens.base.json",
+    "schema",
+    "scripts"
+  ],
+  "scripts": {
+    "gen": "node --import tsx scripts/build.ts",
+    "test": "node --import tsx scripts/contrast.ts"
+  }
+}

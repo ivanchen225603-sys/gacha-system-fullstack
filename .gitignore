@@ -1,0 +1,59 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+build/
+apps/*/dist/
+packages/*/dist/
+!.gitignore
+
+# 生成物（design-tokens 由 pnpm gen:tokens 产出，不入库）
+packages/design-tokens/dist/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+.eslintcache
+.stylelintcache
+
+# 小程序工具产物
+apps/*/unpackage/
+project.private.config.json
+
+# 本地验收截图（visual check 用，不入库）
+.shots/
+.tmp-shots/
+/前端页面截图/
+
+# 联调包和开发者工具构建产物，仅保留交付说明
+*.wgt
+/交付版本/*
+!/交付版本/圣域收藏册-测试版/
+/交付版本/圣域收藏册-测试版/*
+!/交付版本/圣域收藏册-测试版/试玩与真机验收.md
+
+# Playwright / Redis 本地产物
+test-results/
+playwright-report/
+dump.rdb
+
+# 本地环境、备份与临时文件
+.env.*
+!.env.example
+*.zip
+*.tsbuildinfo
+.tmp-vitest/
+.workbuddy/
+prototype/shots/
+.shots*.png

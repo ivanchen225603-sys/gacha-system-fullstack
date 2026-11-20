@@ -1,0 +1,25 @@
+{
+  "name": "@aichar/admin-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "运营后台：卡池发布、规则模拟、流水与审计",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5174",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@aichar/shared": "workspace:*",
+    "element-plus": "2.8.8",
+    "vue": "3.4.21",
+    "vue-router": "4.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "sass": "^1.77.8",
+    "vite": "5.2.8",
+    "vue-tsc": "2.2.12"
+  }
+}

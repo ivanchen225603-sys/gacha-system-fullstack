@@ -1,0 +1,64 @@
+// =============================================================================
+// 断点 mixin（数值与 packages/design-tokens/tokens.base.json 的 breakpoints 一致）
+//
+// 为什么用字面量 px 而不是 CSS 变量：CSS 变量不能用于媒体查询条件
+// （`@media (min-width: var(--bp))` 在所有浏览器/小程序都不生效）。
+// 因此这里的 4 个数字是**唯一**允许的"魔数"，业务样式一律 `@include up(md)`。
+// 改断点必须同步改 tokens.base.json → 此文件 → shared/domain/gridLayout.ts 三处。
+// =============================================================================
+
+$bp-sm: 768px; // 平板起点
+$bp-md: 1024px; // 桌面起点（PCNav 出现，NavBar 隐藏）
+$bp-lg: 1440px; // 宽屏（内容仍锁 1120px）
+
+/// ≥ 该断点生效
+@mixin up($name) {
+  @if $name == sm {
+    @media (min-width: $bp-sm) {
+      @content;
+    }
+  } @else if $name == md {
+    @media (min-width: $bp-md) {
+      @content;
+    }
+  } @else if $name == lg {
+    @media (min-width: $bp-lg) {
+      @content;
+    }
+  } @else {
+    @error "未知断点: #{$name}（可选 sm / md / lg）";
+  }
+}
+
+/// < 该断点生效
+@mixin down($name) {
+  @if $name == sm {
+    @media (max-width: #{$bp-sm - 1px}) {
+      @content;
+    }
+  } @else if $name == md {
+    @media (max-width: #{$bp-md - 1px}) {
+      @content;
+    }
+  } @else if $name == lg {
+    @media (max-width: #{$bp-lg - 1px}) {
+      @content;
+    }
+  } @else {
+    @error "未知断点: #{$name}（可选 sm / md / lg）";
+  }
+}
+
+/// 仅移动端（< md）
+@mixin mobile-only {
+  @include down(md) {
+    @content;
+  }
+}
+
+/// 仅桌面（≥ md）
+@mixin desktop-only {
+  @include up(md) {
+    @content;
+  }
+}
